@@ -43,3 +43,11 @@ Edit an entry, then under Route choose:
 1. At strava.com/settings/api create an app. Set **Authorization Callback Domain** to `mvmemzherfquvxmmyqeg.supabase.co`.
 2. In Supabase → Edge Functions → Secrets, add `STRAVA_CLIENT_ID` and `STRAVA_CLIENT_SECRET` from that page.
 3. On the site, sign in as editor and choose **Connect** next to "Strava not connected" at the bottom of the list. Allow access to all activities.
+
+## Sacred Sites (`sacred/`)
+
+A second map at `/log/sacred/`: sacred places visited, each drawn as a small 3D model on the 3D map (live 3D from zoom 6 in, pictures of the models on the globe). Click one to read about it; editors can write experiences, add visit dates and photos, move a site, or add new sites.
+
+- **sacred/models.js**: the 3D models, built from simple shapes with three.js. One function per site, plus generic shapes (temple, pagoda, stupa, shrine, mosque…) for new sites.
+- **sacred/sites.js**: the starting list, and the fallback if Supabase doesn't answer.
+- **Supabase**: the `sacred_sites` table (same editors as the Log); photos go in the `photos` bucket under `sacred/<id>/`.

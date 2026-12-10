@@ -79,3 +79,13 @@ create table if not exists public.trips (id text primary key default gen_random_
 alter table public.trips enable row level security;  -- public read, admins write (same policies as entries)
 alter table public.entries add column if not exists trip_id text references public.trips(id) on delete set null;
 alter table public.entries add column if not exists peaks jsonb not null default '[]'::jsonb;  -- [{name, elev_m, lat, lng}]
+
+-- 7. Added Dec 2026: Sacred Sites (sacred/ page). Public read, admins write; photos go in the same bucket under sacred/<id>/.
+create table if not exists public.sacred_sites (
+  id text primary key default gen_random_uuid()::text, name text not null, place text not null default '',
+  country text not null default '', region text not null default '', tradition text not null default '',
+  model text not null default 'chapel',   -- icon key in sacred/models.js
+  lat double precision not null check (lat between -90 and 90), lng double precision not null check (lng between -180 and 180),
+  visits text not null default '', notes text not null default '', photos jsonb not null default '[]'::jsonb,
+  created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+alter table public.sacred_sites enable row level security;  -- same policies as entries; seed rows come from sacred/sites.js

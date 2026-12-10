@@ -1,0 +1,47 @@
+/* Sacred Sites: same look as the Log (../style.css), plus the 3D icons on the map. */
+:root{--pin:#c9a13b}
+
+/* list rows carry a small picture of each site's model */
+.site-row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;width:100%;text-align:left;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.site-row img,.site-row .ph0{width:40px;height:40px;display:block;object-fit:contain;background:var(--tile)}
+.site-row .t{font-weight:500;display:block;overflow-wrap:anywhere}
+.site-row .m{display:block;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-row:hover .t{text-decoration:underline;text-underline-offset:3px}
+.site-row[aria-current="true"] .t{text-decoration:underline;text-decoration-color:var(--pin);text-decoration-thickness:2px;text-underline-offset:4px}
+.site-row[aria-current="true"] img{outline:1.5px solid var(--fg)}
+
+/* map markers: an invisible hit box over each 3D model; a picture of the model when zoomed out */
+.mkwrap{line-height:0}
+.siteMk{position:relative;width:var(--px,40px);height:var(--px,40px);cursor:pointer;padding:0;display:block}
+.siteMk img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 3px rgb(0 0 0 / .45))}
+.flat .siteMk img{opacity:1}
+.siteMk.on{width:calc(var(--px,40px)*1.6);height:calc(var(--px,40px)*1.6)}
+.siteMk .tip{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:5px 9px;white-space:nowrap;font-weight:500;font-size:13px;pointer-events:none;opacity:0;transition:opacity .15s}
+.siteMk .tip .mono{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.siteMk:hover .tip,.siteMk:focus-visible .tip{opacity:1}
+.siteMk .n{position:absolute;right:-4px;top:-4px;min-width:18px;height:18px;padding:0 5px;background:var(--fg);color:var(--bg);font:500 11px/18px var(--mono);text-align:center;pointer-events:none}
+.siteMk .n:empty{display:none}
+
+/* the sheet: a model you can turn, then notes and photos */
+.viewer{position:relative;background:var(--tile);height:clamp(240px,34vw,360px);max-width:720px;cursor:grab;touch-action:pan-y}
+.viewer:active{cursor:grabbing}
+.viewer canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.viewer .hint{position:absolute;left:12px;bottom:10px;color:var(--muted);font-size:11px;pointer-events:none}
+.overview{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:18px 12px;max-width:1000px}
+.overview button{display:grid;gap:4px;text-align:left;min-width:0}
+.overview img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--tile);display:block;transition:background .15s}
+.overview button:hover img{background:var(--line)}
+.overview .t{font-size:13px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}
+.overview .m{font-size:12px;color:var(--muted)}
+.trads{list-style:none;margin:0;padding:0;max-width:560px}
+.trads li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.trads .mono{color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fields .w{grid-column:1/-1}
+.f textarea{min-height:200px;resize:vertical;line-height:1.55}
+.f .hintx{font-size:12px;color:var(--muted)}
+.f .row{display:flex;gap:12px;align-items:center}
+.f .row input{flex:1}
+.f .row button{white-space:nowrap;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+@media (max-width:600px){.fields{grid-template-columns:1fr}}
+.specs a{color:var(--fg)}

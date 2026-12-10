@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sacred Sites</title>
+<meta name="description" content="Michael's sacred sites: temples, monasteries, shrines and churches he has visited, each as a small 3D model on a 3D map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/v3.7.0/mapbox-gl.css">
+<link rel="stylesheet" href="../style.css?v=2612100001">
+<link rel="stylesheet" href="sacred.css?v=2612100001">
+</head>
+<body>
+<div class="app">
+  <aside class="ledger" aria-label="Sacred sites by region">
+    <a class="hub label" href="https://claude.ai/artifact/CRsQwRgUNS734Z9TnHQKSk">← Michael's Workshop</a>
+    <h1 class="mark">Sacred Sites</h1>
+    <button type="button" class="tally label" id="tally" title="Show all sites">
+      <span><b id="nSites">0</b>Sites</span>
+      <span><b id="nCountries">0</b>Countries</span>
+      <span><b id="nTrad">0</b>Traditions</span>
+      <span class="more">Overview →</span>
+    </button>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search" aria-label="Search sites, places, traditions and notes" autocomplete="off">
+      <button type="button" class="label" id="filterBtn" aria-expanded="false" aria-controls="chips">Filter</button>
+    </div>
+    <div class="chips" id="chips" hidden></div>
+    <button class="add label" id="addBtn" type="button" hidden>Add Site</button>
+    <div class="list" id="list"><p class="emptylist">Loading…</p></div>
+    <div class="foot label">
+      <span id="who"></span>
+      <button type="button" id="authBtn" class="link" hidden>Editor sign in</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="chartwrap" id="chartwrap" aria-label="Map">
+      <div id="map"></div>
+      <div class="mapctl" id="mapctl">
+        <button type="button" data-z="all" class="label">All</button>
+        <button type="button" data-z="globe" class="label">Globe</button>
+        <button type="button" data-z="style" class="label" id="styleBtn">Terrain</button>
+      </div>
+      <div class="mapacts">
+        <button class="label" id="readBtn" type="button" hidden>Read about it ↓</button>
+      </div>
+      <div class="maperr" id="mapErr" hidden></div>
+    </section>
+    <section class="sheetwrap" id="sheet" aria-live="polite"><div class="sheet-in" id="sheetIn"></div></section>
+  </main>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="../config.js?v=2611100801"></script>
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.7.0/mapbox-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="sites.js?v=2612100001"></script>
+<script src="models.js?v=2612100001"></script>
+<script src="app.js?v=2612100001"></script>
+</body>
+</html>
